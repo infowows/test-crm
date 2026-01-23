@@ -55,7 +55,8 @@ class BackendApiClient {
   async getRecords(tableName) {
     const response = await fetch(`${API_BASE_URL}/tables/${tableName}`);
     const result = await response.json();
-    return result.success ? result.data : [];
+    console.log("result", result);
+    return response.status === 200 ? result : [];
   }
 
   /**
@@ -64,7 +65,8 @@ class BackendApiClient {
   async getRecord(tableName, id) {
     const response = await fetch(`${API_BASE_URL}/tables/${tableName}/${id}`);
     const result = await response.json();
-    return result.success ? result.data : null;
+    return response.status === 200 ? result : [];
+
   }
 
   /**
@@ -77,7 +79,8 @@ class BackendApiClient {
       body: JSON.stringify(data),
     });
     const result = await response.json();
-    return result.success ? result.data : null;
+    return response.status === 200 ? result : [];
+
   }
 
   /**
@@ -90,7 +93,7 @@ class BackendApiClient {
       body: JSON.stringify(data),
     });
     const result = await response.json();
-    return result.success ? result.data : null;
+    return response.status === 200 ? result : [];
   }
 
   /**
@@ -101,7 +104,7 @@ class BackendApiClient {
       method: "DELETE",
     });
     const result = await response.json();
-    return result.success;
+    return response.status === 200 ? result : [];
   }
 
   /**
@@ -114,7 +117,7 @@ class BackendApiClient {
       body: JSON.stringify({ username, password }),
     });
     const result = await response.json();
-    return result.success ? result.data : null;
+    return response.status === 200 ? result : [];
   }
 }
 
