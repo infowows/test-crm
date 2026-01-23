@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi" oncontextmenu="return false">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="%PUBLIC_URL%/logo1.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
+
+    <meta name="description" content="WOWS CRM" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo1.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>WOWS CRM</title>
+    
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // Kiểm tra xem có phải là localhost hay không
+        const isLocalhost = 
+          window.location.hostname === "localhost" || 
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname.includes("192.168.");
+        
+        // Chỉ áp dụng các biện pháp bảo vệ khi KHÔNG phải là localhost
+        if (!isLocalhost) {
+          // Thiết lập bảo vệ chống chuột phải
+          document.oncontextmenu = function() {
+            return false;
+          };
+          
+          // Chặn F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+          document.addEventListener("keydown", function(e) {
+            if (
+              // F12
+              e.keyCode === 123 ||
+              // Ctrl+Shift+I
+              (e.ctrlKey && e.shiftKey && e.keyCode === 73) ||
+              // Ctrl+Shift+J
+              (e.ctrlKey && e.shiftKey && e.keyCode === 74) ||
+              // Ctrl+Shift+C
+              (e.ctrlKey && e.shiftKey && e.keyCode === 67) ||
+              // Ctrl+U
+              (e.ctrlKey && e.keyCode === 85)
+            ) {
+              e.preventDefault();
+              return false;
+            }
+          }, true);
+  
+          // Chặn DevTools Detector (chỉ khi không phải localhost)
+          setInterval(function() {
+            const devtools = /./;
+            devtools.toString = function() {
+              window.location.href = "about:blank";
+              return "";
+            }
+            console.log(devtools);
+          }, 1000);
+          
+          // Ghi đè các phương thức console
+          (function() {
+            console.clear();
+            const originalLog = console.log;
+            const originalError = console.error;
+            const originalWarn = console.warn;
+            const originalInfo = console.info;
+            const originalDebug = console.debug;
+            
+            console.log = console.error = console.warn = console.info = console.debug = function() {
+              // Để trống hoặc thêm xử lý riêng ở đây
+            };
+            
+            // Thêm cảnh báo khi người dùng thử debug
+            Object.defineProperty(document, 'cookie', {
+              get: function() {
+                originalWarn("Cảnh báo: Truy cập Cookie được phát hiện");
+                return "";
+              }
+            });
+          })();
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
